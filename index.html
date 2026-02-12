@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔐 Auth Microservice - API Documentation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e4e4e7;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    header { text-align: center; padding: 3rem 0; }
+    header h1 { font-size: 3rem; margin-bottom: 1rem; color: #fff; }
+    header p { font-size: 1.2rem; color: #a1a1aa; }
+    .badges { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .badge {
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: #3b82f6; color: #fff; }
+    .badge-green { background: #22c55e; color: #fff; }
+    .badge-purple { background: #8b5cf6; color: #fff; }
+    .badge-orange { background: #f97316; color: #fff; }
+    
+    .section { margin: 3rem 0; }
+    .section h2 { font-size: 1.75rem; margin-bottom: 1.5rem; color: #fff; border-left: 4px solid #3b82f6; padding-left: 1rem; }
+    
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: #fff; }
+    .card p { color: #a1a1aa; line-height: 1.6; }
+    
+    .endpoint {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin: 0.75rem 0;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.875rem;
+    }
+    .method {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-weight: 700;
+      font-size: 0.75rem;
+      margin-right: 0.5rem;
+    }
+    .method-get { background: #22c55e; }
+    .method-post { background: #3b82f6; }
+    .method-put { background: #f97316; }
+    .method-delete { background: #ef4444; }
+    
+    .event {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 0.5rem;
+      margin: 0.25rem;
+      font-family: monospace;
+      font-size: 0.875rem;
+    }
+    
+    .provider-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .provider {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .architecture {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 1rem;
+      padding: 2rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tech {
+      padding: 0.5rem 1rem;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+    }
+    
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    th { color: #fff; font-weight: 600; background: rgba(0, 0, 0, 0.2); }
+    
+    .code-block {
+      background: #0d1117;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+    }
+    
+    footer { text-align: center; padding: 2rem 0; color: #71717a; margin-top: 3rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔐 Auth Microservice</h1>
+      <p>Enterprise-grade Authentication Microservice with JWT, OAuth 2.0 & Message Broker</p>
+      <div class="badges">
+        <span class="badge badge-blue">NestJS 10</span>
+        <span class="badge badge-green">Node.js 20</span>
+        <span class="badge badge-purple">MongoDB</span>
+        <span class="badge badge-orange">RabbitMQ</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>📋 Module Overview</h2>
+      <div class="card">
+        <table>
+          <tr><th>Attribute</th><th>Details</th></tr>
+          <tr><td><strong>Role</strong></td><td>Manage user identity and authentication</td></tr>
+          <tr><td><strong>Functions</strong></td><td>Registration, Login, Logout, JWT Tokens, OAuth 2.0</td></tr>
+          <tr><td><strong>Input</strong></td><td>Credentials (email/password, OAuth providers)</td></tr>
+          <tr><td><strong>Output</strong></td><td>Access Token + Refresh Token</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🏗️ Architecture</h2>
+      <div class="architecture">┌─────────────────────────────────────────────────────────────────────────────┐
+│                         AUTH MICROSERVICE                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│    ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────┐   │
+│    │    REST API      │     │   OAuth 2.0      │     │   RabbitMQ       │   │
+│    │   /api/v1/auth   │     │   Providers      │     │   Events         │   │
+│    └────────┬─────────┘     └────────┬─────────┘     └────────┬─────────┘   │
+│             │                        │                        │              │
+│             └────────────────────────┴────────────────────────┘              │
+│                                      │                                       │
+│                          ┌───────────▼───────────┐                          │
+│                          │     Auth Service      │                          │
+│                          │   (Business Logic)    │                          │
+│                          └───────────┬───────────┘                          │
+│                                      │                                       │
+│             ┌────────────────────────┼────────────────────────┐             │
+│             │                        │                        │             │
+│      ┌──────▼──────┐          ┌──────▼──────┐          ┌──────▼──────┐     │
+│      │   MongoDB   │          │    Redis    │          │  RabbitMQ   │     │
+│      │ Credentials │          │   Cache &   │          │   Message   │     │
+│      │   Store     │          │  Blacklist  │          │   Broker    │     │
+│      └─────────────┘          └─────────────┘          └─────────────┘     │
+│                                                                              │
+│   ════════════════════════════════════════════════════════════════════════  │
+│                        COMMUNICATION WITH OTHER SERVICES                     │
+│   ────────────────────────────────────────────────────────────────────────  │
+│                                                                              │
+│    📤 Events Published          │    📥 RPC Endpoints                       │
+│    • user.registered            │    • auth.validate_token                  │
+│    • user.logged_in             │    • auth.get_user                        │
+│    • user.logged_out            │                                           │
+│    • token.refreshed            │    🔗 Other Services Can:                 │
+│    • email.verified             │    • Validate tokens via RPC              │
+│    • password.reset             │    • Subscribe to auth events             │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘</div>
+    </section>
+
+    <section class="section">
+      <h2>🔐 OAuth Providers</h2>
+      <div class="card">
+        <p>Supports authentication with multiple OAuth 2.0 providers:</p>
+        <div class="provider-grid">
+          <div class="provider">🔵 Google</div>
+          <div class="provider">⚫ GitHub</div>
+          <div class="provider">🔵 Facebook</div>
+          <div class="provider">🟦 Microsoft</div>
+          <div class="provider">🔷 LinkedIn</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📡 REST API Endpoints</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Authentication</h3>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/register</div>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/login</div>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/refresh</div>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/logout</div>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/logout-all</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/auth/me</div>
+        </div>
+        <div class="card">
+          <h3>Password Management</h3>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/verify-email</div>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/forgot-password</div>
+          <div class="endpoint"><span class="method method-post">POST</span>/api/v1/auth/reset-password</div>
+        </div>
+        <div class="card">
+          <h3>OAuth Endpoints</h3>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/auth/oauth/google</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/auth/oauth/github</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/auth/oauth/facebook</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/auth/oauth/microsoft</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/auth/oauth/linkedin</div>
+        </div>
+        <div class="card">
+          <h3>Health Checks</h3>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/health</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/health/ready</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/health/live</div>
+          <div class="endpoint"><span class="method method-get">GET</span>/api/v1/health/detailed</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📨 Message Broker Events</h2>
+      <div class="card">
+        <p>Events published to RabbitMQ for consumption by other microservices:</p>
+        <div style="margin-top: 1rem;">
+          <span class="event">📤 user.registered</span>
+          <span class="event">📤 user.logged_in</span>
+          <span class="event">📤 user.logged_out</span>
+          <span class="event">📤 token.refreshed</span>
+          <span class="event">📤 email.verified</span>
+          <span class="event">📤 password.reset</span>
+        </div>
+        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Example Event Payload:</h4>
+        <div class="code-block">{
+  "userId": "507f1f77bcf86cd799439011",
+  "email": "user@example.com",
+  "name": "John Doe",
+  "provider": "google",
+  "timestamp": "2024-01-15T10:30:00.000Z"
+}</div>
+        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Consuming Events (Example):</h4>
+        <div class="code-block">// In USER microservice
+@MessagePattern('user.registered')
+async handleUserRegistered(payload: UserRegisteredEvent) {
+  await this.userProfileService.createProfile(payload.userId, {
+    email: payload.email,
+    name: payload.name,
+  });
+}
+
+// In NOTIFICATION microservice
+@MessagePattern('user.registered')
+async sendWelcomeEmail(payload: UserRegisteredEvent) {
+  await this.emailService.sendWelcome(payload.email, payload.name);
+}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🔗 Integration with Other Modules</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>→ USER Module</h3>
+          <p>When AUTH emits <code>user.registered</code>, USER module creates the full user profile with preferences, avatar settings, etc.</p>
+        </div>
+        <div class="card">
+          <h3>→ PERMISSION Module</h3>
+          <p>AUTH includes <code>role</code> in JWT. PERMISSION module can be called to check granular permissions on resources.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🔑 JWT Token Structure</h2>
+      <div class="card">
+        <h4>Access Token Payload:</h4>
+        <div class="code-block">{
+  "sub": "507f1f77bcf86cd799439011",   // User ID
+  "email": "user@example.com",
+  "name": "John Doe",
+  "role": "user",                       // For basic RBAC
+  "type": "access",
+  "iat": 1705312200,
+  "exp": 1705313100,                    // 15 minutes
+  "iss": "auth-microservice",
+  "aud": "auth-microservice-clients"
+}</div>
+        <p style="margin-top: 1rem; color: #a1a1aa;">
+          <strong>Note:</strong> Granular permissions are NOT in the token. 
+          Use the PERMISSION microservice for fine-grained access control.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🐳 Docker Deployment</h2>
+      <div class="card">
+        <div class="code-block"># Start all services
+cd microservice
+docker-compose up -d
+
+# Services:
+# - auth-service:    localhost:3000
+# - mongodb:         localhost:27017
+# - redis:           localhost:6379
+# - rabbitmq:        localhost:5672 (AMQP), localhost:15672 (Management UI)</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🛠️ Tech Stack</h2>
+      <div class="card">
+        <div class="tech-stack">
+          <span class="tech">NestJS 10</span>
+          <span class="tech">Passport.js</span>
+          <span class="tech">JWT</span>
+          <span class="tech">MongoDB</span>
+          <span class="tech">Mongoose</span>
+          <span class="tech">Redis</span>
+          <span class="tech">RabbitMQ</span>
+          <span class="tech">Docker</span>
+          <span class="tech">GitHub Actions</span>
+          <span class="tech">Jest</span>
+          <span class="tech">Swagger</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🚀 Quick Start</h2>
+      <div class="card">
+        <div class="code-block"># Clone and setup
+cd microservice
+cp .env.example .env
+npm install
+
+# Development with Docker dependencies
+docker-compose -f docker-compose.dev.yml up -d
+npm run start:dev
+
+# Production
+docker-compose up -d --build
+
+# Run tests
+npm test
+npm run test:e2e</div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Auth Microservice v1.0.0 | Part of the Microservices Architecture</p>
+      <p style="margin-top: 0.5rem;">
+        📚 <a href="/docs">Swagger Documentation</a> (when running)
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
